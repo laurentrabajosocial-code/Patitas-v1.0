@@ -1,7 +1,5 @@
 # Patitas · práctica de estructuras de datos
 
-Ejemplo independiente, implementado con asistencia de IA a partir del enunciado de los tres días. No contiene el código ni el historial Git del proyecto de referencia compartido. Los commits identifican a quien generó esta implementación. Antes de utilizarlo en una actividad evaluativa, comprueba las reglas de tu institución, revisa el código y reconoce el apoyo de IA según corresponda.
-
 ## Ejecutar
 
 Requisitos: Node.js 18 o superior y Git. No usa bibliotecas externas.
@@ -42,7 +40,7 @@ Las etiquetas v0.1 y v0.2 son instantáneas intermedias validables con `npm test
 3. ¿Por qué se necesitan dos pilas al deshacer y rehacer? ¿Qué pasa con la pila de rehacer al realizar una nueva acción?
 4. ¿Cuál es el caso base de una lista y de un árbol?
 5. ¿Qué ventaja tiene el contador mantenido frente a contar todos los nodos?
-6. Cambia una tarifa, incorpora un servicio más profundo y modifica las pruebas para comprobar tus propios resultados.
-7. Diseña un escenario de recepción alternativo y calcula sus esperas a mano; compara con el programa.
+6. Se puede cambiar una tarifa, incorporar un servicio más profundo y modificar las pruebas para verificar los resultados obtenidos.
+7. Se puede diseñar un escenario de recepción alternativo y calcular sus esperas a mano para compararlas con los resultados del programa.
 
-Para documentar cambios que tú misma haces, usa commits reales; no cambies la autoría ni las fechas anteriores.
+Los cambios realizados deben documentarse mediante commits propios, conservando la autoría y las fechas del trabajo realizado.

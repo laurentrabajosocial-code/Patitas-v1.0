@@ -36,4 +36,4 @@ La llamada de A espera a B; B espera al caso base. Cuando termina el caso base, 
 
 n es el número de nodos visitados y h es la altura del árbol. La salida del catálogo requiere memoria adicional, y la sangría depende de la profundidad. Registrar trazas también aumenta la memoria.
 
-Ejecutar `node comparar.js` para observar tiempos y límites de pila. Los números no deben generalizarse a todos los equipos. El caso de 100.000 nodos demuestra por qué un algoritmo iterativo puede ser preferible para historiales grandes.
+Se ejecuta `node comparar.js` para observar tiempos y límites de pila. Los números no deben generalizarse a todos los equipos. El caso de 100.000 nodos demuestra por qué un algoritmo iterativo puede ser preferible para historiales grandes.

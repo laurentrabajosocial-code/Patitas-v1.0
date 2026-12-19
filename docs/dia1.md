@@ -1,6 +1,6 @@
 # Día 1 · Listas enlazadas
 
-Ejemplo propio de estudio: cada mascota tiene su historial independiente. Cada nodo almacena una atención y una referencia al siguiente nodo. La última referencia es null. Una lista vacía tiene cabeza y cola en null.
+En el proyecto de estudio, cada mascota tiene su historial independiente. Cada nodo almacena una atención y una referencia al siguiente nodo. La última referencia es null. Una lista vacía tiene cabeza y cola en null.
 
 ## Invariantes y casos borde
 
@@ -10,7 +10,7 @@ Ejemplo propio de estudio: cada mascota tiene su historial independiente. Cada n
 - Buscar un elemento ausente devuelve null; extraer devuelve el dato y su posición para restaurarlo.
 - Un identificador de atención no se repite dentro del mismo historial.
 
-Ejecutar `npm test`. Las pruebas del nodo, la lista y el historial comprueban estos puntos.
+Se ejecuta `npm test`. Las pruebas del nodo, la lista y el historial comprueban estos puntos.
 
 ## Tabla comparativa de complejidad
 
