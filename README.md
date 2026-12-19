@@ -33,14 +33,3 @@ Las etiquetas v0.1 y v0.2 son instantáneas intermedias validables con `npm test
 - `tests/`: pruebas automatizadas con el módulo nativo node:test.
 - `docs/`: explicaciones, tablas y trazas.
 
-## Preguntas para estudiar y modificar antes de la entrega
-
-1. ¿Cómo cambia la cabeza o cola al eliminar el último nodo?
-2. ¿Qué sucede con una urgencia que llega durante una consulta?
-3. ¿Por qué se necesitan dos pilas al deshacer y rehacer? ¿Qué pasa con la pila de rehacer al realizar una nueva acción?
-4. ¿Cuál es el caso base de una lista y de un árbol?
-5. ¿Qué ventaja tiene el contador mantenido frente a contar todos los nodos?
-6. Se puede cambiar una tarifa, incorporar un servicio más profundo y modificar las pruebas para verificar los resultados obtenidos.
-7. Se puede diseñar un escenario de recepción alternativo y calcular sus esperas a mano para compararlas con los resultados del programa.
-
-Los cambios realizados deben documentarse mediante commits propios, conservando la autoría y las fechas del trabajo realizado.
