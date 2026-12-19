@@ -58,6 +58,57 @@ export class ListaEnlazada {
     return this.extraer(predicado)?.dato ?? null;
   }
 
+  contarIterativo() {
+    let total = 0;
+    for (const _ of this) total++;
+    return total;
+  }
+
+  contarRecursivo(traza = null) {
+    function visitar(nodo, nivel) {
+      traza?.push({ evento: 'entra', nivel, vacio: nodo === null });
+      const total = nodo === null ? 0 : 1 + visitar(nodo.siguiente, nivel + 1);
+      traza?.push({ evento: 'sale', nivel, total });
+      return total;
+    }
+    return visitar(this.cabeza, 0);
+  }
+
+  sumarCostosIterativo() {
+    let total = 0;
+    for (const dato of this) total += dato.costo;
+    return total;
+  }
+
+  sumarCostosRecursivo() {
+    function sumar(nodo) {
+      return nodo === null ? 0 : nodo.dato.costo + sumar(nodo.siguiente);
+    }
+    return sumar(this.cabeza);
+  }
+
+  buscarRecursivo(predicado) {
+    function buscar(nodo) {
+      if (!nodo) return null;
+      return predicado(nodo.dato) ? nodo.dato : buscar(nodo.siguiente);
+    }
+    return buscar(this.cabeza);
+  }
+
+  invertirRecursivo(visitar) {
+    function recorrer(nodo) {
+      if (!nodo) return;
+      recorrer(nodo.siguiente);
+      visitar(nodo.dato);
+    }
+    recorrer(this.cabeza);
+  }
+
+  invertirIterativo(visitar) {
+    const temporal = this.aArreglo();
+    for (let i = temporal.length - 1; i >= 0; i--) visitar(temporal[i]);
+  }
+
   *[Symbol.iterator]() {
     let actual = this.cabeza;
     while (actual) {
