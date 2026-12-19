@@ -1,11 +1,12 @@
 {
   "name": "patitas-practica",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "demo": "node demo.js"
+    "demo": "node demo.js",
+    "comparar": "node comparar.js"
   },
   "engines": {
     "node": ">=18"

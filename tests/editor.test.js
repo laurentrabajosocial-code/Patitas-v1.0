@@ -46,3 +46,11 @@ test('deshacer y rehacer una inserción recupera el mismo dato', () => {
   e.rehacer();
   assert.equal(h.lista('Coco').buscar(x => x.id === 'a').costo, 1000);
 });
+
+test('una inserción inválida no crea historial ni altera las pilas', () => {
+  const h = new Historiales();
+  const e = new EditorHistorial(h);
+  assert.throws(() => e.agregar('', atencion('x')), TypeError);
+  assert.deepEqual(h.reporte(), []);
+  assert.equal(e.deshacer(), false);
+});

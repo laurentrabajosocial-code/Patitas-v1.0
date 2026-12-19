@@ -9,9 +9,8 @@ export class EditorHistorial {
   }
 
   agregar(mascota, atencion) {
-    const lista = this.historiales.lista(mascota);
-    const indice = lista.longitud;
     const dato = this.historiales.registrar(mascota, atencion);
+    const indice = this.historiales.lista(mascota).longitud - 1;
     this.#hechas.apilar({ tipo: 'agregar', mascota, dato, indice });
     this.#revertidas.limpiar();
     return dato;
