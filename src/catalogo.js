@@ -48,3 +48,52 @@ export function profundidad(nodo) {
   for (const hijo of nodo.hijos) maximo = Math.max(maximo, profundidad(hijo));
   return 1 + maximo;
 }
+
+// Búsqueda DFS. Devuelve la primera hoja con el nombre exacto indicado.
+export function buscarServicio(nodo, nombre) {
+  if (nodo.tipo === 'servicio') return nodo.nombre === nombre ? nodo : null;
+  for (const hijo of nodo.hijos) {
+    const resultado = buscarServicio(hijo, nombre);
+    if (resultado) return resultado;
+  }
+  return null;
+}
+
+export function rutaDeServicio(nodo, nombre) {
+  const ruta = [];
+  function visitar(actual) {
+    ruta.push(actual.nombre);
+    if (actual.tipo === 'servicio' && actual.nombre === nombre) return true;
+    if (actual.tipo === 'grupo') {
+      for (const hijo of actual.hijos) if (visitar(hijo)) return true;
+    }
+    ruta.pop();
+    return false;
+  }
+  return visitar(nodo) ? ruta : null;
+}
+
+export function sumarPrecios(nodo) {
+  if (nodo.tipo === 'servicio') return nodo.precio;
+  return nodo.hijos.reduce((total, hijo) => total + sumarPrecios(hijo), 0);
+}
+
+export function precioPaquete(nodo, descuento = 0.1) {
+  if (!Number.isFinite(descuento) || descuento < 0 || descuento > 1)
+    throw new RangeError('El descuento debe estar entre 0 y 1');
+  const subtotal = sumarPrecios(nodo);
+  return Math.round(subtotal * (1 - descuento));
+}
+
+export function serviciosEnRango(nodo, min, max) {
+  if (!Number.isFinite(min) || !Number.isFinite(max) || min > max)
+    throw new RangeError('Rango inválido');
+  const resultados = [];
+  function visitar(actual) {
+    if (actual.tipo === 'servicio') {
+      if (actual.precio >= min && actual.precio <= max) resultados.push(actual);
+    } else for (const hijo of actual.hijos) visitar(hijo);
+  }
+  visitar(nodo);
+  return resultados;
+}
